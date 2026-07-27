@@ -1,0 +1,40 @@
+{
+  "name": "@shift-labs/bluepencil",
+  "version": "0.1.0",
+  "description": "Zero-config prose quality gate for technical documentation",
+  "license": "MIT",
+  "repository": "github:shift-labs-ai/bluepencil",
+  "type": "module",
+  "bin": {
+    "bluepencil": "src/cli.ts"
+  },
+  "files": [
+    "src",
+    "styles",
+    "wordlists",
+    "docs"
+  ],
+  "keywords": [
+    "prose",
+    "lint",
+    "documentation",
+    "vale",
+    "style",
+    "simplified-english"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "check": "biome check .",
+    "fix": "biome check --write .",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "verify": "bun run check && bun run typecheck && bun test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.8",
+    "@types/bun": "1.3.14",
+    "typescript": "5.9.3"
+  }
+}

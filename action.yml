@@ -1,0 +1,24 @@
+name: bluepencil
+description: Prose quality gate for technical documentation.
+
+inputs:
+  target:
+    description: Directory to lint, relative to the workspace.
+    required: false
+    default: .
+  profile:
+    description: Lint profile (style, ste, or a profile from .bluepencil.json).
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: 1.3.14
+    - name: bluepencil
+      shell: bash
+      run: >
+        bun "$GITHUB_ACTION_PATH/src/cli.ts" "${{ inputs.target }}" --no-color
+        ${{ inputs.profile != '' && format('--profile {0}', inputs.profile) || '' }}

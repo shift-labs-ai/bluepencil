@@ -1,0 +1,6 @@
+extends: existence
+message: "Write a command. Remove 'you should' or 'you must'."
+level: warning
+ignorecase: true
+tokens:
+  - '\byou\s+(?:should|must)\b'
