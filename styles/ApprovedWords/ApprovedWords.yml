@@ -1,0 +1,5 @@
+extends: spelling
+message: "'%s' is not in the approved-word list."
+level: error
+dictionaries:
+  - Bluepencil

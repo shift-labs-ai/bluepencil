@@ -1,0 +1,6 @@
+extends: existence
+message: "Use the active voice when the agent is known."
+level: warning
+ignorecase: true
+tokens:
+  - '\b(?:am|is|are|was|were|be|been|being)\s+(?:\w+ly\s+)?\w+(?:ed|en)\b'

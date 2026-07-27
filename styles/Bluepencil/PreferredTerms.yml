@@ -1,0 +1,14 @@
+extends: substitution
+message: "Use '%s' instead of '%s'."
+level: error
+ignorecase: true
+swap:
+  'and/or': 'one or both'
+  'e\.g\.': 'for example'
+  'etc\.': 'and other applicable items'
+  'i\.e\.': 'that is'
+  'in order to': 'to'
+  'prior to': 'before'
+  'subsequent to': 'after'
+  'utili[sz]e': 'use'
+  'via': 'through'
