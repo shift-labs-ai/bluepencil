@@ -2,12 +2,12 @@
 
 A zero-config prose quality gate for technical documentation.
 
-bluepencil checks Markdown prose the way a copy editor would: it flags
-sentences that run too long, passive constructions, contractions, and terms
-with better alternatives. An optional dictionary profile restricts documents
-to an approved word list, in the tradition of simplified technical English.
-It runs on a pinned [Vale](https://vale.sh) engine that bluepencil downloads,
-verifies, and caches automatically — no setup beyond the command itself.
+bluepencil checks Markdown prose as a copy editor does: it flags sentences
+that run too long, passive sentences, and contractions. It also flags terms
+that have a preferred option. An optional dictionary profile restricts documents to an
+approved word list, in the style of simplified technical English. It runs on
+a pinned [Vale](https://vale.sh) engine that bluepencil downloads, verifies,
+and caches automatically — no setup other than the command.
 
 ## Usage
 
@@ -15,15 +15,15 @@ verifies, and caches automatically — no setup beyond the command itself.
 bunx @shift-labs/bluepencil
 ```
 
-By default bluepencil lints `README.md` and `docs/**/*.md` in the current
-directory with the `style` profile. Point it elsewhere and narrow the
-patterns as needed:
+By default bluepencil lints `README.md` and `docs/**/*.md` in the work
+directory with the `style` profile. Give a different target and limit the
+patterns when necessary:
 
 ```bash
 bluepencil path/to/repo 'guides/**/*.md'
 ```
 
-Findings group per file, with the offending text quoted:
+The report shows findings for each file and quotes the applicable text:
 
 ```text
 README.md
@@ -36,21 +36,21 @@ README.md
 1 error, 1 warning in 1 file.
 ```
 
-The exit code is 0 when no errors remain, 1 when errors exist, and 2 on
-failure.
+The exit code is 0 when there are no errors, 1 when errors exist, and 2
+when the run fails.
 
 ## Profiles
 
 - `style` (default) — sentence-length limits, passive voice, contractions,
   and preferred terms. No dictionary.
-- `ste` — everything in `style`, plus an approved-word dictionary: every word
-  must appear in the built-in word list or one of your word lists.
+- `ste` — all the `style` checks, plus an approved-word dictionary: each
+  word must be in the built-in word list or one of your word lists.
 
 Select a profile with `--profile ste` or in the configuration file.
 
-Documents matched by a procedural pattern (`skills/**/*.md`, `**/SKILL.md`,
-and `runbooks/**/*.md` by default) are held to a 20-word sentence limit
-instead of the descriptive 25.
+Documents that match a procedural pattern (`skills/**/*.md`, `**/SKILL.md`,
+and `runbooks/**/*.md` by default) have a 20-word sentence limit, not the
+descriptive 25.
 
 ## Configuration
 
@@ -72,12 +72,13 @@ Add `.bluepencil.json` to the target repository:
 }
 ```
 
-- `wordlists` extend the approved-word dictionary with your domain's words.
+- `wordlists` extend the approved-word dictionary with words from your
+  domain.
 - `vocabularies` list always-accepted terms, such as product names.
 - `profiles` define named profiles that extend a built-in one; select them
   with `--profile <name>`.
 
-Every option is also available as a CLI flag (`--profile`, `--procedural`,
+Each option is also available as a CLI flag (`--profile`, `--procedural`,
 `--wordlist`, `--vocabulary`); flags override the configuration file.
 
 ## Continuous integration
@@ -93,11 +94,11 @@ Or run the CLI directly: `bunx @shift-labs/bluepencil . --no-color`.
 ## The word list
 
 The `ste` profile ships with a built-in list of approximately 1,300 approved
-words derived from simplified-technical-English practice, and layers your
-`wordlists` and `vocabularies` on top. The dictionary check is deliberately
-strict: it exists for documentation that must stay within a controlled
-vocabulary, such as operational runbooks and maintenance procedures. For
-general documentation, the `style` profile is the intended default.
+words derived from simplified-technical-English usage, and layers your
+`wordlists` and `vocabularies` on top. The dictionary check is strict: it
+exists for documentation that must stay in a controlled vocabulary, such as
+operational runbooks and maintenance procedures. For general documentation,
+the `style` profile is the recommended default.
 
 ## Development
 
