@@ -43,12 +43,17 @@ function cacheDirectory(): string {
 }
 
 function installedValeMatches(): boolean {
-  const probe = Bun.spawnSync(["vale", "--version"], {
-    stdout: "pipe",
-    stderr: "pipe",
-  });
-  if (probe.exitCode !== 0) return false;
-  return probe.stdout.toString().trim().endsWith(VALE_VERSION);
+  try {
+    const probe = Bun.spawnSync(["vale", "--version"], {
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+    if (probe.exitCode !== 0) return false;
+    return probe.stdout.toString().trim().endsWith(VALE_VERSION);
+  } catch {
+    // No vale on PATH: fall through to the managed download.
+    return false;
+  }
 }
 
 /** Returns the path (or command) of a Vale binary of the pinned version. */
